@@ -20,7 +20,9 @@ class Workflow:
     id: UUID = field(default_factory=uuid4)
     name: str
     status: WorkflowStatus = field(default=WorkflowStatus.DRAFT, init=False)
-    _steps: list[WorkflowStep] = field(default_factory=list, init=False, repr=False)
+    _steps: list[WorkflowStep] = field(
+        default_factory=lambda: list[WorkflowStep](), init=False, repr=False
+    )
 
     def __post_init__(self) -> None:
         if not self.name.strip():
